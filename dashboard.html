@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Top Black System Ultimate V21.0</title>
+    <style>
+        :root { --primary: #00d4ff; --bg: #050505; --card: #111; --text: #fff; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; padding: 15px; margin: 0; }
+        .header { text-align: center; color: var(--primary); font-size: 35px; text-shadow: 0 0 10px var(--primary); margin-bottom: 20px; }
+        .search-section { text-align: center; margin-bottom: 20px; }
+        .search-box { width: 50%; padding: 12px; border-radius: 20px; border: 1px solid var(--primary); background: #000; color: #fff; }
+        .main-grid { display: grid; grid-template-columns: 1fr 3fr; gap: 20px; }
+        .box { background: var(--card); border: 1px solid #333; padding: 20px; border-radius: 15px; }
+        .btn { display: block; width: 100%; padding: 10px; margin: 5px 0; background: #222; border: 1px solid #444; color: #fff; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        .btn:hover { background: var(--primary); color: #000; }
+        .chat-area { height: 400px; overflow-y: auto; background: #000; padding: 10px; border: 1px solid #222; margin-bottom: 10px; border-radius: 5px; }
+        .user-tag { color: var(--primary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1 class="header">𝓣𝓸𝓹 𝓑𝓵𝓪𝓬𝓴 𝓢𝔂𝓼𝓽𝓮𝓶 𝓥21.0</h1>
+
+    <div class="search-section">
+        <input type="text" id="s" class="search-box" placeholder="🔍 ابحث في جوجل...">
+        <button onclick="runSearch()" style="padding:10px 20px; border-radius:20px; cursor:pointer;">بحث</button>
+    </div>
+
+    <div class="main-grid">
+        <!-- القائمة الجانبية -->
+        <div class="box">
+            <h3>🧰 الأدوات</h3>
+            <button class="btn" onclick="window.open('https://youtube.com')">YouTube</button>
+            <button class="btn" onclick="window.open('https://github.com')">GitHub</button>
+            <button class="btn" onclick="window.open('https://facebook.com')">Facebook</button>
+            
+            <h3>🎮 الجيمنج</h3>
+            <button class="btn" onclick="alert('Engine: DirectX, Res: 720p, RAM: 2GB')">جهاز ضعيف</button>
+            <button class="btn" onclick="alert('Engine: OpenGL, Res: 900p, RAM: 4GB')">جهاز متوسط</button>
+            <button class="btn" onclick="alert('Engine: Smart, Res: 1080p, RAM: 8GB')">جهاز قوي</button>
+            
+            <h3>⚙️ إعدادات النظام</h3>
+            <button class="btn" onclick="location.reload()">🔄 تحديث الصفحة</button>
+            <button class="btn" onclick="window.open('https://speedtest.net')">🚀 SpeedTest</button>
+            <button class="btn" onclick="window.open('https://virustotal.com')">🛡️ فحص فيروسات</button>
+            <button class="btn" onclick="window.print()">🖨️ طباعة الصفحة</button>
+        </div>
+
+        <!-- الشات -->
+        <div class="box">
+            <h3>💬 توب بلاك شات</h3>
+            <div id="login">
+                <input type="text" id="uName" placeholder="اكتب اسمك للبدء..." style="width:70%; padding:5px;">
+                <button onclick="join()">دخول</button>
+            </div>
+            <div id="chat-ui" style="display:none;">
+                <div class="chat-area" id="chatArea"></div>
+                <input type="text" id="msg" style="width:75%; padding:5px;" placeholder="اكتب رسالة...">
+                <button onclick="send()">إرسال</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userName = "";
+
+        function runSearch() {
+            let q = document.getElementById('s').value;
+            let b = ['sex', 'porn', 'xxx', 'سكس', 'اباحي', 'نيك'];
+            if(b.some(w => q.includes(w))) { alert("🚫 محظور!"); return; }
+            window.open('https://www.google.com/search?q=' + encodeURIComponent(q));
+        }
+
+        function join() {
+            userName = document.getElementById("uName").value || "عمر";
+            document.getElementById("login").style.display = "none";
+            document.getElementById("chat-ui").style.display = "block";
+            addMsg("بوت", "أهلاً بك يا " + userName + "! أنا توب بلاك، كيف أخدمك اليوم؟");
+        }
+
+        function send() {
+            let m = document.getElementById("msg");
+            if(!m.value) return;
+            addMsg(userName, m.value);
+            
+            let res = "فهمت عليك يا " + userName + "، جاري المعالجة...";
+            if(m.value.includes("ببجي")) res = "ببجي يا " + userName + "؟ تأكد من ضبط الإعدادات على Smooth للحصول على أعلى فريمات!";
+            else if(m.value.includes("اسمى")) res = "اسمك يا " + userName + " محفور في ذاكرة توب بلاك!";
+            else if(m.value.includes("سلام")) res = "وعليكم السلام يا " + userName + "، منور السيستم!";
+            
+            setTimeout(() => addMsg("توب بلاك", res), 600);
+            m.value = "";
+        }
+
+        function addMsg(s, m) {
+            let a = document.getElementById("chatArea");
+            a.innerHTML += `<div><span class="user-tag">${s}:</span> ${m}</div>`;
+            a.scrollTop = a.scrollHeight;
+        }
+    </script>
+</body>
+</html>
